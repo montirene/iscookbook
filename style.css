@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Shadows+Into+Light&family=Lora:wght@400;700&display=swap');
+
+:root {
+    --primary-brown: #4A322C;
+    --accent-orange: #B86B40;
+    --accent-gold: #C29963;
+    --paper-beige: #FCF4E9;
+    --text-color: #333;
+    --shadow-deep: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lora', serif;
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--paper-beige);
+    background-image: 
+        radial-gradient(rgba(0,0,0,0.05) 1px, transparent 0),
+        repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(0,0,0,0.02) 100px, rgba(0,0,0,0.02) 101px),
+        linear-gradient(to bottom, #fcf6ef, #f7ede3);
+    background-size: 3px 3px, 100% 100%;
+}
+
+.handwritten {
+    font-family: 'Architects Daughter', cursive;
+    font-size: 1.15em;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: 'Shadows Into Light', cursive;
+    color: var(--primary-brown);
+    margin-bottom: 0.5em;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    flex-grow: 1;
+}
+
+header {
+    background-color: var(--primary-brown);
+    color: var(--paper-beige);
+    padding: 15px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header h1 {
+    font-size: 2.5em;
+    color: var(--accent-gold);
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 2em;
+    background: none;
+    border: none;
+    color: var(--accent-gold);
+    cursor: pointer;
+    z-index: 1010;
+    transition: transform 0.3s ease;
+}
+
+nav {
+    display: flex;
+}
+
+nav a {
+    color: var(--paper-beige);
+    text-decoration: none;
+    margin-left: 30px;
+    font-weight: 700;
+    font-family: 'Lora', serif;
+    padding: 8px 15px;
+    transition: all 0.3s ease;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-orange);
+    transform: translateY(100%);
+    transition: transform 0.4s ease-out;
+    z-index: -1;
+}
+
+nav a:hover::before {
+    transform: translateY(0);
+}
+
+nav a:hover {
+    color: var(--primary-brown);
+}
+
+/* Home Layout: Creative Grid Layout */
+.home-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 70px;
+    align-items: center;
+    padding: 80px 40px;
+    min-height: 80vh;
+}
+
+.home-text {
+    padding-right: 20px;
+}
+
+.home-text h2 {
+    font-size: 4em;
+    color: var(--accent-orange);
+    margin-bottom: 20px;
+    transform: rotate(-2deg);
+    display: inline-block;
+}
+
+.home-description {
+    font-size: 1.5em;
+    line-height: 1.8;
+}
+
+.home-image-placeholder {
+    background-color: var(--primary-brown);
+    height: 450px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: var(--shadow-deep);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    color: var(--accent-gold);
+    font-family: 'Shadows Into Light', cursive;
+    
+    transform: rotate(3deg);
+    border: 10px solid var(--accent-gold);
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="%234A322C"><path d="M 0 0 L 100 100 L 0 100 Z" opacity="0.1"/></svg>');
+    background-size: 20px;
+    transition: transform 0.5s ease;
+}
+
+.home-image-placeholder:hover {
+    transform: rotate(0deg) scale(1.03);
+}
+
+/* Contact Page Styles */
+.contact-form-container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: #fffaf5;
+    border: 5px double var(--accent-gold);
+    border-radius: 18px;
+    box-shadow: var(--shadow-deep);
+}
+
+.contact-form-container input, .contact-form-container textarea {
+    font-family: 'Architects Daughter', cursive;
+    border: none;
+    border-bottom: 2px solid var(--accent-orange);
+    background: transparent;
+    padding: 10px 5px;
+    transition: border-color 0.3s;
+}
+
+.contact-form-container input:focus, .contact-form-container textarea:focus {
+    outline: none;
+    border-bottom: 2px solid var(--primary-brown);
+}
+
+.contact-form-container button {
+    background-color: var(--accent-orange);
+    box-shadow: 0 4px 0 var(--primary-brown);
+    transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.contact-form-container button:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--primary-brown);
+}
+
+/* Footer */
+footer {
+    background-color: var(--primary-brown);
+    color: var(--paper-beige);
+    padding: 25px;
+    text-align: center;
+    font-size: 0.9em;
+    margin-top: auto;
+    border-top: 5px solid var(--accent-gold);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: block;
+    }
+    nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--primary-brown);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+        padding: 10px 0;
+    }
+    nav.open {
+        display: flex;
+    }
+    nav a {
+        margin: 10px 0;
+        text-align: center;
+        width: 100%;
+    }
+    .home-layout {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        gap: 40px;
+    }
+    .home-text h2 {
+        font-size: 3em;
+        transform: rotate(0deg);
+    }
+    .home-image-placeholder {
+        height: 300px;
+        transform: rotate(0deg);
+    }
+}

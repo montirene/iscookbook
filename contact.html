@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I's Cookbook - Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>I's Cookbook</h1>
+        <button class="menu-toggle">☰</button>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="recipes.html">Recipes</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="contact-form-container">
+            <h2 class="handwritten">Send Me a Note!</h2>
+            <p class="handwritten" style="margin-bottom: 25px;">
+                Have a question about a recipe, a suggestion, or just want to share a cooking success? Use the form below!
+            </p>
+            
+            <form class="handwritten">
+                <div style="margin-bottom: 20px;">
+                    <label for="name" style="display: block; margin-bottom: 5px; font-weight: bold;">Your Name:</label>
+                    <input type="text" id="name" name="name" style="width: 100%; padding: 10px; border: 1px solid var(--accent-gold); border-radius: 5px;" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for="email" style="display: block; margin-bottom: 5px; font-weight: bold;">Your Email:</label>
+                    <input type="email" id="email" name="email" style="width: 100%; padding: 10px; border: 1px solid var(--accent-gold); border-radius: 5px;" required>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <label for="message" style="display: block; margin-bottom: 5px; font-weight: bold;">Message:</label>
+                    <textarea id="message" name="message" rows="6" style="width: 100%; padding: 10px; border: 1px solid var(--accent-gold); border-radius: 5px;" required></textarea>
+                </div>
+
+                <button type="submit" style="padding: 12px 30px; background-color: var(--accent-orange); color: white; border: none; border-radius: 5px; cursor: pointer; font-family: 'Lora', serif; font-weight: 700; font-size: 1.1em; transition: background-color 0.3s;">
+                    Send
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 I's Cookbook. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

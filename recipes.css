@@ -1,0 +1,152 @@
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 0;
+    min-height: calc(100vh - 120px);
+}
+
+.book {
+    width: 900px;
+    height: 600px;
+    position: relative;
+    perspective: 2000px;
+    box-shadow: var(--shadow-deep);
+    border-radius: 5px;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    background-color: var(--paper-beige);
+    box-sizing: border-box;
+    overflow: hidden;
+    transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    transform-origin: left;
+    backface-visibility: hidden;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.page-left {
+    left: 0;
+    border-right: none;
+}
+
+.page-right {
+    left: 50%;
+    border-left: none;
+}
+
+.recipe-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    
+    background-image: 
+        linear-gradient(to bottom, transparent 95%, rgba(0, 0, 0, 0.1) 95%), 
+        linear-gradient(to right, rgba(255, 0, 0, 0.1) 20px, transparent 20px);
+    background-size: 100% 30px, 100% 100%;
+    padding-left: 25px; 
+}
+
+.recipe-image {
+    height: 250px;
+    width: 100%;
+    background-color: var(--primary-brown);
+    margin-bottom: 25px;
+    border: 5px solid var(--accent-gold);
+    box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-1deg);
+    overflow: hidden;
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.recipe-image img:hover {
+    transform: scale(1.05);
+}
+
+.recipe-ingredients, .recipe-directions {
+    margin-bottom: 25px;
+}
+
+.recipe-ingredients h3, .recipe-directions h3 {
+    color: var(--primary-brown);
+    font-size: 1.8em;
+    border-bottom: 2px dashed var(--accent-orange);
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+}
+
+.recipe-ingredients ul, .recipe-directions ol {
+    padding-left: 5px;
+    list-style: none;
+}
+
+.recipe-ingredients ul li::before, .recipe-directions ol li::before {
+    content: '- ';
+    color: var(--accent-orange);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+
+.page.flipped {
+    transform: rotateY(-180deg);
+    z-index: 10;
+}
+
+.flip-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 80px;
+    background-color: var(--accent-orange);
+    color: var(--paper-beige);
+    border: 3px solid var(--primary-brown);
+    cursor: pointer;
+    z-index: 500;
+    opacity: 0.8;
+    transition: opacity 0.3s, background-color 0.3s;
+    font-size: 1.5em;
+    font-weight: 700;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.flip-button:hover {
+    opacity: 1;
+    background-color: var(--accent-gold);
+    color: var(--primary-brown);
+}
+
+.prev-button {
+    left: -20px;
+    border-radius: 0 10px 10px 0;
+}
+
+.next-button {
+    right: -20px;
+    border-radius: 10px 0 0 10px;
+}
+
+.book:not(.can-flip-prev) .prev-button,
+.book:not(.can-flip-next) .next-button {
+    visibility: hidden;
+}
